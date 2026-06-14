@@ -9,7 +9,20 @@
     ],
     "deny": [
       "Bash(rm -rf *)"
-    ]
+    ],
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Write|Edit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "echo \"文件已修改，建议检查一下改了什么\""
+            }
+          ]
+        }
+      ]
+    }
   },
-  "autoCompactThreshold": 80
+  "autoCompactWindow": 800000
 }
